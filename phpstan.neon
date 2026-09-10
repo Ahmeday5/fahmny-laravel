@@ -1,0 +1,20 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    paths:
+        - app
+        - config
+        - database
+        - routes
+
+    level: 5
+
+    tmpDir: storage/framework/phpstan
+
+    checkModelProperties: false
+
+    ignoreErrors:
+        # Foundation traits meant for future modules to opt into — not yet
+        # consumed by any model, since no business models exist yet.
+        - identifier: trait.unused
